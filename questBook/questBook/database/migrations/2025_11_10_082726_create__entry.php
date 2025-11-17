@@ -11,8 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('quest_books', function (Blueprint $table) {
+        Schema::create('_entry', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('message');
             $table->timestamps();
         });
     }
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('quest_books');
+        Schema::dropIfExists('_entry');
     }
 };

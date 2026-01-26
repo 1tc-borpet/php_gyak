@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
 
 class UserController extends Controller
 {
@@ -25,8 +24,9 @@ class UserController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6|confirmed',
+            'phone' => 'nullable|string|max:20',
             'is_admin' => 'nullable|boolean',
         ]);
 
@@ -34,7 +34,8 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'is_admin' => $request->has('is_admin') ? 1 : 0,
+            'phone' => $request->phone,
+            'is_admin' => $request->has('is_admin') ? true : false,
         ]);
 
         return redirect()->route('admin.users.index')->with('success', 'Felhasználó sikeresen létrehozva.');
@@ -49,33 +50,30 @@ class UserController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
-            'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'password' => 'nullable|string|min:6|confirmed',
+            'phone' => 'nullable|string|max:20',
             'is_admin' => 'nullable|boolean',
         ]);
 
-        $user->update([
+        $data = [
             'name' => $request->name,
             'email' => $request->email,
-            'is_admin' => $request->has('is_admin') ? 1 : 0,
-        ]);
+            'phone' => $request->phone,
+            'is_admin' => $request->has('is_admin') ? true : false,
+        ];
 
         if ($request->filled('password')) {
-            $user->update([
-                'password' => Hash::make($request->password),
-            ]);
+            $data['password'] = Hash::make($request->password);
         }
+
+        $user->update($data);
 
         return redirect()->route('admin.users.index')->with('success', 'Felhasználó sikeresen frissítve.');
     }
 
     public function destroy(User $user)
     {
-        // Saját fiók törlésének megakadályozása
-        if ($user->id === auth()->id()) {
-            return redirect()->route('admin.users.index')->with('error', 'Nem törölheted a saját fiókodat.');
-        }
-
         $user->delete();
         return redirect()->route('admin.users.index')->with('success', 'Felhasználó sikeresen törölve.');
     }

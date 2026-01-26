@@ -5,16 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Testing\Fluent\Concerns\Has;
 
 class Event extends Model
 {
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'title',
+        'name',
+        'description',
         'date',
         'location',
-        'description',
         'max_attendees',
     ];
 
@@ -25,13 +26,15 @@ class Event extends Model
         ];
     }
 
-    public function registrations(){
+    public function registrations()
+    {
         return $this->hasMany(Registration::class);
     }
 
-    public function users(){
+    public function users()
+    {
         return $this->belongsToMany(User::class, 'registrations')
-            ->withPivot('status', 'registered_at', 'deleted_at')
-            ->withTimeStamps();
+        ->withPivot('status', 'registered_at')
+        ->withTimestamps();
     }
 }

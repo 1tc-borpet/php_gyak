@@ -25,15 +25,15 @@ class UserFactory extends Factory
     {
         $faker = \Faker\Factory::create('hu_HU');
 
-        $firstName=$faker->firstName;
-        $lastName=$faker->lastName;
-        $randomNumber=rand(10,99);
+        $firstName = $faker->firstName();
+        $lastName = $faker->lastName();
+        $randomNumber = rand(10,99);
 
         return [
-            'name' => $firstName.' '.$lastName,
-            'email' => strtolower(Str::ascii($firstName).'.'.Str::ascii($lastName)).$randomNumber.'@events.hu',
-            'phone' => $faker->numerify('+36 ## ### ####'),
-            //'is_admin' ...
+            'name' => $firstName . ' ' . $lastName,
+            'email' => strtolower(Str::ascii($firstName) . '.' . Str::ascii($lastName)) . $randomNumber . '@events.hu',
+            'phone' => $faker->numerify('+36## ### ####'),
+            //'is_admin' => false,
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('jelszo123'),
             'remember_token' => Str::random(10),

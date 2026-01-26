@@ -41,7 +41,7 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Új jelszó (hagyd üresen, ha nem változtatsz)</label>
+            <label class="form-label">Új jelszó (hagyd üresen, ha nem változtatod)</label>
             <input
                 type="password"
                 name="password"
@@ -55,6 +55,16 @@
                 type="password"
                 name="password_confirmation"
                 class="form-control"
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Telefonszám</label>
+            <input
+                type="text"
+                name="phone"
+                class="form-control"
+                value="{{ old('phone', $user->phone) }}"
             >
         </div>
 

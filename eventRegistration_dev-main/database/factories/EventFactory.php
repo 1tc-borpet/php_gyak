@@ -16,7 +16,7 @@ class EventFactory extends Factory
      */
     public function definition(): array
     {
-         $eventTypes = [
+        $eventTypes = [
             'Tech konferencia',
             'Marketing workshop',
             'Üzleti találkozó',
@@ -53,12 +53,13 @@ class EventFactory extends Factory
             'Budapest, Magvető Café'
         ];
 
+
         return [
-            'title' => $this->faker->randomElement($eventTypes),
+            'name' => $this->faker->randomElement($eventTypes),
             'description' => $this->faker->randomElement($topics),
-            'location' => $this->faker->randomElement($locations),
             'date' => $this->faker->dateTimeBetween('-1 month', '+6 months'),
-            'max_attendees' => $this->faker->numberBetween(10,200),
+            'location' => $this->faker->randomElement($locations),
+            'max_attendees' => $this->faker->numberBetween(10, 200),
         ];
     }
 }

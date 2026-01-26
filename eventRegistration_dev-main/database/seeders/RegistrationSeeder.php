@@ -1,12 +1,11 @@
 <?php
 
 namespace Database\Seeders;
-use App\Models\Event;
-use App\Models\User;
-use App\Models\Registration;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Registration;
+use App\Models\User;
+use App\Models\Event;
 
 class RegistrationSeeder extends Seeder
 {
@@ -18,57 +17,68 @@ class RegistrationSeeder extends Seeder
         $users = User::all();
         $events = Event::all();
 
+        // Check if we have enough users and events
+        if ($users->count() < 4 || $events->count() < 3) {
+            $this->command->warn('RegistrationSeeder: Not enough users or events to create sample registrations.');
+            return;
+        }
+
         $sampleRegistrations = [
             [
                 'user_id' => $users[1]->id,
                 'event_id' => $events[0]->id,
-                'status'=> 'elfogadva',
-                'registered_at' => now()->subDay(5),
+                'status' => 'Elfogadva',
+                'registered_at' => now()->subDays(5),
             ],
             [
-                'user_id' => $users[1]->id,
-                'event_id' => $events[1]->id,
-                'status'=> 'függőben',
-                'registered_at' => now()->subDay(3),
+                'user_id' => $users[2]->id,
+                'event_id' => $events[0]->id,
+                'status' => 'Függőben',
+                'registered_at' => now()->subDays(3),
             ],
             [
                 'user_id' => $users[2]->id,
                 'event_id' => $events[1]->id,
-                'status'=> 'elfogadva',
-                'registered_at' => now()->subDay(7),
+                'status' => 'Elfogadva',
+                'registered_at' => now()->subDays(7),
             ],
             [
                 'user_id' => $users[3]->id,
                 'event_id' => $events[2]->id,
-                'status'=> 'elutasítva',
-                'registered_at' => now()->subDay(10),
+                'status' => 'Elutasítva',
+                'registered_at' => now()->subDays(10),
             ],
         ];
 
-        foreach ($sampleRegistrations as $registration){
+        foreach ($sampleRegistrations as $registration) {
             Registration::create($registration);
         }
 
-        //random
-        foreach($users as $user){
-            $randomEvents = $events->random(rand(1,3)); //minden userhez 1-3 random event
         
-            foreach($randomEvents as $event){
+        foreach ($users as $user) {
+            if ($events->count() === 0) {
+                continue;
+            }
+            
+            $randomCount = min(rand(1, 3), $events->count());
+            $randomEvents = $events->random($randomCount); 
+
+            foreach ($randomEvents as $event) {
                 $exists = Registration::where('user_id', $user->id)
                     ->where('event_id', $event->id)
                     ->exists();
 
-                if (!$exists){
+                if (!$exists) {
                     Registration::create([
                         'user_id' => $user->id,
                         'event_id' => $event->id,
-                        'status'=> collect(['függőben', 'elfogadva', 'elutasítva'])->random(),
-                        'registered_at' => now()->subDay(rand(0,15)),
+                        'status' => collect(['Függőben', 'Elfogadva', 'Elutasítva'])->random(),
+                        'registered_at' => now()->subDays(rand(0, 15)),
                     ]);
                 }
             }
-
         }
-        $this->command->info('RegistartionSeeder: 4 fix és ? véletlen jelentkezés létrehozva');
+
+        $this->command->info("RegistrationSeeder: 4 fix és x véletlenjelentkezés létrehozva.");
     }
 }

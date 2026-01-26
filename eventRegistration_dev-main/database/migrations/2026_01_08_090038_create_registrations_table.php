@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('event_id')->constrained()->onDelete('cascade');
-            $table->enum('status', ['függőben', 'elfogadva', 'elutasítva'])->default('függőben');
+            $table->enum('status', ['Függőben', 'Elfogadva', 'Elutasítva'])->default('Függőben');
             $table->timestamp('registered_at')->useCurrent();
             $table->timestamps();
             $table->softDeletes();

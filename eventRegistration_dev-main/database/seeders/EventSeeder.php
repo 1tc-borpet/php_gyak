@@ -13,37 +13,35 @@ class EventSeeder extends Seeder
      */
     public function run(): void
     {
-        //fix események:
         $events = [
             [
-                'title' => 'Tech Conference 2026',
-                'description' => 'Tech',
+                'name' => 'Tech Conference 2024',
+                'description' => 'Éves technológiai konferencia innovatív témákkal.',
                 'date' => now()->addDays(30),
-                'location'=>'Budapest ELTE A épület',
-                'max_attendees'=> 100,
+                'location' => 'Budapest, BME Q épület',
+                'max_attendees' => 100,
             ],
             [
-                'title' => 'Marketing workshop',
-                'description' => 'Innovatív konferencia',
+                'name' => 'Marketing Workshop',
+                'description' => 'Gyakorlati marketing workshop digitális trendekkel.',
                 'date' => now()->addDays(15),
-                'location'=>'Online (zoom)',
-                'max_attendees'=>50
+                'location' => 'Online (Zoom)',
+                'max_attendees' => 50,
             ],
             [
-                'title' => 'Webfejlesztés alapjai',
-                'description' => 'Meeting',
-                'date' => now()->subDays(10), //múltban volt
-                'location'=>'Debreceni egyetem',
-                'max_attendees'=> 40
+                'name' => 'Webfejlesztés Alapjai',
+                'description' => 'Kezdőknek szóló webfejlesztési tréning.',
+                'date' => now()->subDays(10), // Múltbeli
+                'location' => 'Debrecen, Egyetem',
+                'max_attendees' => 40,
             ],
         ];
 
         foreach ($events as $event) {
-            Event::create($event);
+            \App\Models\Event::create($event);
         }
 
-        //random
         Event::factory()->count(10)->create();
-        $this->command->info('EventSeeder: 13 esemény létrehozva (3 fix + 10 random)');
+        $this->command->info("EventSeeder: 13 esemény létrehozva (3 fix + 10 random).");
     }
 }

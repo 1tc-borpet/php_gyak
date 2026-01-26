@@ -3,71 +3,48 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Registration;
 use Illuminate\Http\Request;
-use App\Models\Event;
-use App\Models\User;
 
 class RegistrationController extends Controller
 {
     /**
-     * Admin check
+     * Display a listing of the resource.
      */
-    protected function checkAdmin(Request $request)
+    public function index()
     {
-        return $request->user()->is_admin ?? false;
+        //
     }
 
     /**
-     * User regisztrál az eseményre
+     * Store a newly created resource in storage.
      */
-    public function register(Request $request, Event $event)
+    public function store(Request $request)
     {
-        $user = $request->user();
-
-        // Már regisztrált?
-        if ($event->users()->where('user_id', $user->id)->exists()) {
-            return response()->json(['message' => 'Már regisztráltál erre az eseményre.'], 400);
-        }
-
-        $event->users()->attach($user->id, [
-            'status' => 'pending',
-            'registered_at' => now(),
-        ]);
-
-        return response()->json(['message' => 'Sikeres regisztráció']);
+        //
     }
 
     /**
-     * User törli a saját regisztrációját (soft delete)
+     * Display the specified resource.
      */
-    public function unregister(Request $request, Event $event)
+    public function show(Registration $registration)
     {
-        $user = $request->user();
-
-        if (!$event->users()->where('user_id', $user->id)->exists()) {
-            return response()->json(['message' => 'Nincs regisztrációd erre az eseményre'], 404);
-        }
-
-        $event->users()->updateExistingPivot($user->id, ['deleted_at' => now()]);
-
-        return response()->json(['message' => 'Regisztráció törölve']);
+        //
     }
 
     /**
-     * Admin törli bármelyik felhasználót az eseményről (soft delete)
+     * Update the specified resource in storage.
      */
-    public function adminRemoveUser(Request $request, Event $event, User $user)
+    public function update(Request $request, Registration $registration)
     {
-        if (!$this->checkAdmin($request)) {
-            return response()->json(['message' => 'Unauthorized'], 403);
-        }
+        //
+    }
 
-        if (!$event->users()->where('user_id', $user->id)->exists()) {
-            return response()->json(['message' => 'Ez a felhasználó nincs regisztrálva erre az eseményre'], 404);
-        }
-
-        $event->users()->updateExistingPivot($user->id, ['deleted_at' => now()]);
-
-        return response()->json(['message' => 'Felhasználó eltávolítva az eseményről']);
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Registration $registration)
+    {
+        //
     }
 }

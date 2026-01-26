@@ -59,6 +59,16 @@
             >
         </div>
 
+        <div class="mb-3">
+            <label class="form-label">Telefonszám</label>
+            <input
+                type="text"
+                name="phone"
+                class="form-control"
+                value="{{ old('phone') }}"
+            >
+        </div>
+
         <div class="mb-3 form-check">
             <input
                 type="checkbox"

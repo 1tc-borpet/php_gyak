@@ -21,9 +21,9 @@
             <label class="form-label">Esemény címe</label>
             <input
                 type="text"
-                name="title"
+                name="name"
                 class="form-control"
-                value="{{ old('title') }}"
+                value="{{ old('name') }}"
                 required
             >
         </div>

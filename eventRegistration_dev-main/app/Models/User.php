@@ -12,7 +12,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, SoftDeletes, HasApiTokens;
+    use HasFactory, Notifiable, SoftDeletes, HasApiTokens, HasFactory;
 
     /**
      * The attributes that are mass assignable.
@@ -50,13 +50,15 @@ class User extends Authenticatable
         ];
     }
 
-    public function registrations(){
+    public function registrations()
+    {
         return $this->hasMany(Registration::class);
     }
 
-    public function events(){
+    public function events()
+    {
         return $this->belongsToMany(Event::class, 'registrations')
             ->withPivot('status', 'registered_at')
-            ->withTimeStamps();
+            ->withTimestamps();
     }
 }

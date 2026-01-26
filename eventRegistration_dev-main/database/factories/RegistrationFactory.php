@@ -19,11 +19,10 @@ class RegistrationFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(),
+           'user_id' => User::factory(),
             'event_id' => Event::factory(),
-            'status' =>  $this->faker->randomElement(['függőben', 'elfogadva', 'elutasítva']),
+            'status' => $this->faker->randomElement(['Függőben', 'Elfogadva', 'Elutasítva']),
             'registered_at' => now(),
-
         ];
     }
 }

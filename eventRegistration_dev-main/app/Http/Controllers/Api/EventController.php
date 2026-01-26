@@ -21,8 +21,11 @@ class EventController extends Controller
      */
     public function index(Request $request)
     {
-        $query = $this->checkAdmin($request) ? Event::query() : $request->user()->events();
-        $events = $query->withPivot('status', 'registered_at')->get();
+        if ($this->checkAdmin($request)) {
+            $events = Event::with('users')->get();
+        } else {
+            $events = $request->user()->events()->withPivot('status', 'registered_at')->get();
+        }
         return response()->json($events);
     }
 
@@ -31,8 +34,11 @@ class EventController extends Controller
      */
     public function upcoming(Request $request)
     {
-        $query = $this->checkAdmin($request) ? Event::query() : $request->user()->events();
-        $events = $query->where('date', '>=', now())->withPivot('status', 'registered_at')->get();
+        if ($this->checkAdmin($request)) {
+            $events = Event::where('date', '>=', now())->with('users')->get();
+        } else {
+            $events = $request->user()->events()->where('date', '>=', now())->withPivot('status', 'registered_at')->get();
+        }
         return response()->json($events);
     }
 
@@ -41,8 +47,11 @@ class EventController extends Controller
      */
     public function past(Request $request)
     {
-        $query = $this->checkAdmin($request) ? Event::query() : $request->user()->events();
-        $events = $query->where('date', '<', now())->withPivot('status', 'registered_at')->get();
+        if ($this->checkAdmin($request)) {
+            $events = Event::where('date', '<', now())->with('users')->get();
+        } else {
+            $events = $request->user()->events()->where('date', '<', now())->withPivot('status', 'registered_at')->get();
+        }
         return response()->json($events);
     }
 
@@ -52,20 +61,37 @@ class EventController extends Controller
      */
     public function filter(Request $request)
     {
-        $query = $this->checkAdmin($request) ? Event::query() : $request->user()->events();
-
-        if ($request->has('status')) {
-            $status = $request->status;
-            $query->whereHas('users', fn($q) => $q->wherePivot('status', $status));
+        if ($this->checkAdmin($request)) {
+            $query = Event::query();
+            
+            if ($request->has('status')) {
+                $status = $request->status;
+                $query->whereHas('users', fn($q) => $q->wherePivot('status', $status));
+            }
+            if ($request->has('from')) {
+                $query->where('date', '>=', $request->from);
+            }
+            if ($request->has('to')) {
+                $query->where('date', '<=', $request->to);
+            }
+            
+            return response()->json($query->with('users')->get());
+        } else {
+            $query = $request->user()->events();
+            
+            if ($request->has('status')) {
+                $status = $request->status;
+                $query->wherePivot('status', $status);
+            }
+            if ($request->has('from')) {
+                $query->where('date', '>=', $request->from);
+            }
+            if ($request->has('to')) {
+                $query->where('date', '<=', $request->to);
+            }
+            
+            return response()->json($query->withPivot('status', 'registered_at')->get());
         }
-        if ($request->has('from')) {
-            $query->where('date', '>=', $request->from);
-        }
-        if ($request->has('to')) {
-            $query->where('date', '<=', $request->to);
-        }
-
-        return response()->json($query->withPivot('status', 'registered_at')->get());
     }
 
     /**

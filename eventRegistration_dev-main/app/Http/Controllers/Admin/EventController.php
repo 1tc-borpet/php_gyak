@@ -8,7 +8,7 @@ use App\Models\Event;
 
 class EventController extends Controller
 {
-    public function index()
+      public function index()
     {
         $events = Event::all();
         return view('admin.events.index', compact('events'));
@@ -22,7 +22,7 @@ class EventController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'date' => 'required|date',
             'location' => 'required|string',
             'description' => 'nullable|string',
@@ -41,7 +41,7 @@ class EventController extends Controller
     public function update(Request $request, Event $event)
     {
         $request->validate([
-            'title' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'date' => 'required|date',
             'location' => 'required|string',
             'description' => 'nullable|string',

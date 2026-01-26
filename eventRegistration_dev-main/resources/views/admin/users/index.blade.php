@@ -1,12 +1,11 @@
 <x-app-layout>
 <div class="container">
-    
+   
     @if(auth()->user()->is_admin)
         <h1 class="mb-4">Felhasználók kezelése</h1>
     @else
         <h1 class="mb-4">Felhasználók</h1>
     @endif
-
 
     {{-- sikerüzenet --}}
     @if(session('success'))
@@ -29,6 +28,7 @@
                 <th>ID</th>
                 <th>Név</th>
                 <th>Email</th>
+                <th>Telefon</th>
                 <th>Admin</th>
                 <th>Létrehozva</th>
                 @if(auth()->user()->is_admin)
@@ -42,14 +42,15 @@
                 <td>{{ $user->id }}</td>
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
+                <td>{{ $user->phone ?? '-' }}</td>
                 <td>
                     @if($user->is_admin)
-                        <span class="badge bg-success">Admin</span>
+                        <span class="badge bg-success">Igen</span>
                     @else
-                        <span class="badge bg-secondary">Felhasználó</span>
+                        <span class="badge bg-secondary">Nem</span>
                     @endif
                 </td>
-                <td>{{ $user->created_at->format('Y-m-d H:i') }}</td>
+                <td>{{ $user->created_at->format('Y-m-d') }}</td>
                 {{-- szerkesztés / törlés gombok csak adminnak --}}
                 @if(auth()->user()->is_admin)
                     <td>
@@ -75,7 +76,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="6" class="text-center">
+                <td colspan="7" class="text-center">
                     Nincs még felhasználó az adatbázisban.
                 </td>
             </tr>

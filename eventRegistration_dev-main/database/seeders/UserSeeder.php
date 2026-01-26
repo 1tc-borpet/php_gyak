@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
+
 class UserSeeder extends Seeder
 {
     /**
@@ -14,23 +15,24 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        //Admin
+        // Admin felhasználó
         User::factory()->create([
-            'name'=>'admin',
-            'email'=>'admin@events.hu',
-            'password'=>Hash::make('admin123'),
-            'is_admin' => true,
+            'name' => 'Admin',
+            'email' => 'admin@events.hu',
+            'password' => Hash::make('admin123'),
+    	    'is_admin' => true,
         ]);
 
-        //Teszt
+        // Teszt felhasználó
         User::factory()->create([
-            'name'=>'test',
-            'email'=>'test@events.hu',
-            'password'=>Hash::make('test123'),
-        ]);  
-        
-        User::factory()->count(10)->create();
+            'name' => 'Test',
+            'email' => 'test@events.hu',
+            'password' => Hash::make('test123'),
+        ]);
 
-        $this->command->info('UserSeeder: 12 felahsználó létrehozva (1 admin, 1 test, 10 random)');
+        // További random felhasználók
+        User::factory()->count(10)->create();
+        
+        $this->command->info('UserSeeder: 12 felhasználó létrehozva (1 admin, 1 test, 10 random).');
     }
 }

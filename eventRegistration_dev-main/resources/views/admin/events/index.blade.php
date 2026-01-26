@@ -1,6 +1,6 @@
 <x-app-layout>
 <div class="container">
-    
+   
     @if(auth()->user()->is_admin)
         <h1 class="mb-4">Események kezelése</h1>
     @else
@@ -41,7 +41,7 @@
         @forelse($events as $event)
             <tr>
                 <td>{{ $event->id }}</td>
-                <td>{{ $event->title }}</td>
+                <td>{{ $event->name }}</td>
                 <td>{{ $event->date }}</td>
                 <td>{{ $event->location }}</td>
                 <td>{{ $event->description }}</td>
